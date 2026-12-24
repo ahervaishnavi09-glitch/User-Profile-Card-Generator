@@ -1,0 +1,25 @@
+<%- include("partials/header", { title: "Saved Profiles" }) %>
+<section class="result-heading">
+  <span class="eyebrow">PROFILE DIRECTORY</span>
+  <h1>Saved profiles</h1>
+  <p>Profiles stored in the connected database, or created during this local session.</p>
+</section>
+<% if (!profiles.length) { %>
+  <div class="empty panel"><h2>No profiles yet</h2><p>Create your first profile card to see it here.</p><a class="button" href="/">Create profile</a></div>
+<% } else { %>
+  <div class="directory">
+    <% profiles.forEach(profile => { %>
+      <article class="profile-card directory-card">
+        <div class="avatar"><%= profile.name.charAt(0).toUpperCase() %></div>
+        <h2><%= profile.name %></h2>
+        <p class="bio"><%= profile.bio %></p>
+        <div class="skills"><% profile.skills.forEach(skill => { %><span class="skill"><%= skill %></span><% }) %></div>
+        <div class="social-links">
+          <% if (profile.socialLinks && profile.socialLinks.github) { %><a href="<%= profile.socialLinks.github %>" target="_blank" rel="noopener noreferrer">GitHub ↗</a><% } %>
+          <% if (profile.socialLinks && profile.socialLinks.linkedin) { %><a href="<%= profile.socialLinks.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+<%- include("partials/footer") %>

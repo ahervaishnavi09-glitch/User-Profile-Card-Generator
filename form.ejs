@@ -1,0 +1,56 @@
+<%- include("partials/header", { title: "Create Profile | ProfileForge" }) %>
+<section class="intro">
+  <span class="eyebrow">YOUR ONLINE INTRODUCTION</span>
+  <h1>Create your profile card</h1>
+  <p>Enter your details below and generate a clean personal profile card.</p>
+</section>
+
+<% if (errors.length) { %>
+  <div class="alert" role="alert">
+    <strong>Please fix these details:</strong>
+    <ul><% errors.forEach(error => { %><li><%= error %></li><% }) %></ul>
+  </div>
+<% } %>
+
+<div class="form-layout">
+  <form class="panel form-panel" action="/create-profile" method="POST">
+    <label for="name">Full name <span>*</span></label>
+    <input id="name" name="name" type="text" minlength="2" maxlength="50" required
+      placeholder="e.g. Vaishnavi Aher" value="<%= values.name || '' %>">
+
+    <label for="bio">Short bio <span>*</span></label>
+    <textarea id="bio" name="bio" minlength="10" maxlength="240" required
+      placeholder="Tell people a little about yourself..."><%= values.bio || '' %></textarea>
+    <small>10–240 characters</small>
+
+    <label for="skills">Skills <span>*</span></label>
+    <input id="skills" name="skills" type="text" required maxlength="300"
+      placeholder="HTML, CSS, JavaScript, Python" value="<%= values.skills || '' %>">
+    <small>Separate each skill with a comma. Maximum 12 skills.</small>
+
+    <label for="github">GitHub profile URL</label>
+    <input id="github" name="github" type="url" placeholder="https://github.com/username"
+      value="<%= values.github || '' %>">
+
+    <label for="linkedin">LinkedIn profile URL</label>
+    <input id="linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/username"
+      value="<%= values.linkedin || '' %>">
+
+    <button class="button" type="submit">Generate my profile <span>→</span></button>
+    <p class="form-note">Fields marked * are required.</p>
+  </form>
+
+  <aside class="preview-wrap">
+    <p class="preview-label">PROFILE CARD PREVIEW</p>
+    <div class="profile-card preview-card">
+      <div class="avatar" id="previewAvatar">Y</div>
+      <h2 id="previewName">Your Name</h2>
+      <p class="bio" id="previewBio">Your short bio will appear here after you start typing.</p>
+      <div class="skills" id="previewSkills"><span class="skill">Your skills</span></div>
+      <div class="social-preview"><span>GitHub</span><span>LinkedIn</span></div>
+    </div>
+    <p class="preview-help">This preview updates as you type. Submit the form to create your card.</p>
+  </aside>
+</div>
+<script src="/js/preview.js"></script>
+<%- include("partials/footer") %>

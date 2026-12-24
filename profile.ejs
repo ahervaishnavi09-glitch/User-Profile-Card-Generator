@@ -1,0 +1,28 @@
+<%- include("partials/header", { title: "Your Profile Card" }) %>
+<section class="result-heading">
+  <span class="eyebrow">PROFILE GENERATED</span>
+  <h1>Your card is ready!</h1>
+  <p>You can view it below. Keep your public links up to date.</p>
+</section>
+<div class="profile-card result-card">
+  <div class="avatar"><%= profile.name.charAt(0).toUpperCase() %></div>
+  <h2><%= profile.name %></h2>
+  <p class="bio"><%= profile.bio %></p>
+  <div class="skills">
+    <% profile.skills.forEach(skill => { %><span class="skill"><%= skill %></span><% }) %>
+  </div>
+  <div class="social-links">
+    <% if (profile.socialLinks && profile.socialLinks.github) { %>
+      <a href="<%= profile.socialLinks.github %>" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <% } %>
+    <% if (profile.socialLinks && profile.socialLinks.linkedin) { %>
+      <a href="<%= profile.socialLinks.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <% } %>
+  </div>
+  <p class="status"><%= saved ? "Saved to MongoDB" : "Preview saved for this session only — connect MongoDB for permanent storage." %></p>
+</div>
+<div class="actions">
+  <a class="button" href="/">Create another</a>
+  <a class="button button-light" href="/profiles">View saved profiles</a>
+</div>
+<%- include("partials/footer") %>
